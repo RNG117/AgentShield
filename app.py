@@ -6,7 +6,7 @@ from frontend.assistant_ui import render_assistant
 st.set_page_config(
     page_title="AgentShield Assistant",
     page_icon="🛡️",
-    layout="centered",
+    layout="wide",
 )
 
 if __name__ == "__main__":

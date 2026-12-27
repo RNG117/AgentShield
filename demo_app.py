@@ -57,11 +57,35 @@ def _run_scenario(gateway: SecurityGateway, scenario: dict) -> GatewayResponse:
 def main() -> None:
     gateway = _get_gateway()
 
-    selected_page = st.sidebar.radio(
-        "AgentShield Workspace",
-        ["AI Assistant", "Security Dashboard"],
-        key="agentshield_workspace",
-    )
+    with st.sidebar:
+        st.markdown(
+            _html_block(
+                """
+                <div style="padding:0.25rem 0 0.7rem 0;border-bottom:1px solid #E2E8F0;margin-bottom:0.75rem;">
+                    <div style="font-size:1.02rem;font-weight:700;color:#0F172A;letter-spacing:-0.015em;">AgentShield</div>
+                    <div style="font-size:0.76rem;color:#475569;margin-top:0.15rem;">AI Agent Security Gateway</div>
+                </div>
+                """
+            ),
+            unsafe_allow_html=True,
+        )
+        selected_page = st.radio(
+            "Workspace",
+            ["AI Assistant", "Security Dashboard"],
+            key="agentshield_workspace",
+        )
+        st.markdown(
+            _html_block(
+                """
+                <div style="margin-top:1rem;padding:0.7rem 0.8rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;font-size:0.76rem;color:#334155;line-height:1.45;">
+                    <div style="font-weight:600;color:#0F172A;margin-bottom:0.22rem;">Shared Live Security Layer</div>
+                    <strong>AI Assistant</strong> simulates the end-user workspace.<br/>
+                    <strong>Security Dashboard</strong> shows real-time KPIs, Approval Centre, and Audit Logs from the exact same gateway and SQLite store.
+                </div>
+                """
+            ),
+            unsafe_allow_html=True,
+        )
 
     if selected_page == "AI Assistant":
         from agent.agent import Agent
