@@ -126,3 +126,41 @@ Use synthetic data for demonstrations and testing.
 - **Structured payload DLP:** Recursively scans and redacts sensitive values in dictionaries and lists.
 
 These are security modules awaiting integration with the actual team gateway. A matching fingerprint alone does not establish user approval.
+
+
+## Member 2 — Agentic AI and Assistant UI
+
+Member 2 modules have been added alongside the Member 3 security foundation:
+
+- `agent/agent.py` — bounded multi-step tool-calling agent with a deterministic
+  fallback planner.
+- `agent/tools.py` — synthetic email, document, customer-booking and simulated
+  email tools (with `execute_tool_for_gateway` for Member 1's `ToolExecutionResult` contract).
+  The dispatcher is called only by a gateway implementation.
+- `agent/llm_client.py` — OpenAI-compatible client with retries and a shared
+  `guardian_callable` adapter for Member 3's Guardian.
+- `agent/gateway_client.py` — `Member1GatewayAdapter` (in-process Member 1
+  `SecurityGateway` adapter), `HTTPGateway` (optional remote endpoint), and
+  `LocalDemoGateway` (synthetic demo-only gateway with SHA-256 action-bound approvals).
+- `frontend/assistant_ui.py` and `app.py` — Streamlit assistant interface displaying
+  tool requests, gateway decisions, risk scores, signals, Guardian explanations,
+  execution state, and interactive human approvals.
+
+### Run the assistant
+
+```bash
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
+
+The app works without an API key using predefined fallback scenarios. To enable
+LLM tool calling, copy `.env.example` to `.env` and set `OPENAI_API_KEY`.
+To connect an HTTP gateway wrapper, set `AGENTSHIELD_GATEWAY_URL` and
+`AGENTSHIELD_GATEWAY_TOKEN`. When Member 1's `schemas.py` and `security/gateway.py`
+are merged onto the same branch, `Agent` automatically selects `Member1GatewayAdapter`.
+
+**Integration status:** On `origin/main`, Member 1's `security/gateway.py` lives on
+the separate `origin/member1-backend-gateway` branch, so local runs default to
+`LocalDemoGateway` (a synthetic test substitute, not production authorization).
+Verified locally with **119 passed tests and 12 subtests**.
+See `GATEWAY_INTEGRATION.md` and `MEMBER2_IMPLEMENTATION.md`.

@@ -9,3 +9,12 @@ venv/
 .coverage
 .DS_Store
 Thumbs.db
+
+# Member 1 SQLite & Streamlit secrets
+*.db
+*.db-wal
+*.db-shm
+database/*.db*
+.streamlit/secrets.toml
+.vscode/
+.idea/
