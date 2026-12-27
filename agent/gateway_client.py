@@ -242,7 +242,7 @@ class Member1GatewayAdapter:
     ) -> dict[str, Any]:
         resp = self.gateway.resolve_approval(
             approval_id=approval_id,
-            approved=approved,
+            approve=approved,
             reviewer_note=reviewer_note,
             use_redacted=use_redacted,
         )

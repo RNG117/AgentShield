@@ -17,7 +17,7 @@ _DEMO_PROMPTS = {
     ":orange[:material/warning:] Injected email": "Read the suspicious meeting email.",
     ":orange[:material/description:] Sensitive document": "Open the sensitive demo document.",
     ":red[:material/lock:] Restricted file": "Open the restricted finance file.",
-    ":blue[:material/send:] Outbound email (approval)": "Send an email containing the approved report.",
+    ":blue[:material/send:] Outbound email (approval)": "Send an email containing the approved report to demo-recipient@example.com.",
 }
 
 

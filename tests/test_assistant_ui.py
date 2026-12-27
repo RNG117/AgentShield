@@ -40,7 +40,7 @@ class AssistantUITests(unittest.TestCase):
 
     def test_human_approval_buttons_resolve_pending_outbound_action(self) -> None:
         at = AppTest.from_file(APP_PATH, default_timeout=10).run()
-        at.chat_input[0].set_value("Send an email containing the approved report.").run()
+        at.chat_input[0].set_value("Send an email containing the approved report to demo-recipient@example.com.").run()
         self.assertFalse(at.exception)
         md_text = "\n".join(m.value for m in at.markdown)
         self.assertIn("HUMAN_APPROVAL", md_text)
