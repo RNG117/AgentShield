@@ -32,7 +32,7 @@ st.set_page_config(
     page_title="AgentShield Security Console",
     page_icon="🛡️",
     layout="wide",
-    initial_sidebar_state="collapsed",
+    initial_sidebar_state="expanded",
 )
 
 
@@ -55,8 +55,31 @@ def _run_scenario(gateway: SecurityGateway, scenario: dict) -> GatewayResponse:
 
 
 def main() -> None:
-    inject_console_theme()
     gateway = _get_gateway()
+
+    selected_page = st.sidebar.radio(
+        "AgentShield Workspace",
+        ["AI Assistant", "Security Dashboard"],
+        key="agentshield_workspace",
+    )
+
+    if selected_page == "AI Assistant":
+        from agent.agent import Agent
+        from agent.gateway_client import Member1GatewayAdapter
+        from frontend.assistant_ui import render_assistant
+
+        if "agentshield_shared_agent" not in st.session_state:
+            shared_adapter = Member1GatewayAdapter(gateway=gateway)
+            st.session_state["agentshield_shared_agent"] = Agent(
+                gateway=shared_adapter
+            )
+
+        render_assistant(
+            agent_instance=st.session_state["agentshield_shared_agent"]
+        )
+        return
+
+    inject_console_theme()
     scenarios = get_demo_scenarios()
 
     render_hero_header(

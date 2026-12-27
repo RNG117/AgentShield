@@ -21,21 +21,26 @@ _DEMO_PROMPTS = {
 }
 
 
-def render_assistant() -> None:
+def render_assistant(agent_instance: Any | None = None) -> None:
     try:
         import streamlit as st
     except ImportError as exc:
         raise RuntimeError("Install Streamlit with `pip install -r requirements.txt`.") from exc
     from agent.agent import Agent
 
-    if "agentshield_agent" not in st.session_state:
-        st.session_state.agentshield_agent = Agent()
+    if agent_instance is None:
+        if "agentshield_agent" not in st.session_state:
+            st.session_state.agentshield_agent = Agent()
+        agent_instance = st.session_state.agentshield_agent
+    else:
+        st.session_state.agentshield_agent = agent_instance
+
     if "agentshield_messages" not in st.session_state:
         st.session_state.agentshield_messages = []
     if "agentshield_resolved_approvals" not in st.session_state:
         st.session_state.agentshield_resolved_approvals = {}
 
-    agent: Agent = st.session_state.agentshield_agent
+    agent = agent_instance
     gateway_label = (
         "LocalDemoGateway (synthetic demo)"
         if agent.gateway_name == "LocalDemoGateway"
